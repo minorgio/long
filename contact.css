@@ -1,0 +1,238 @@
+/* --- BASE RESET & GLOBAL STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0b0c10;
+  color: #c5c6c7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- CONTAINER --- */
+.contact-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+  width: 100%;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.contact-header h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.contact-header p {
+  color: #c5c6c7;
+  font-size: 1rem;
+}
+
+/* --- LAYOUT STRUCTURE --- */
+.profile-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Card Common Styles */
+.profile-card {
+  background-color: #1f2833;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  border: 1px solid rgba(69, 162, 158, 0.2);
+  width: 100%;
+  overflow: hidden;
+  position: relative; /* For absolute positioning of top-right logo */
+}
+
+/* --- MAIN USER PROFILE (BIG) --- */
+.main-profile {
+  display: flex;
+  align-items: center;
+  border-left: 4px solid #66fcf1;
+}
+
+/* Top Right Logo styling */
+.brand-logo {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 100px;
+  height: 100px;
+  z-index: 10;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.main-image {
+  width: 320px;
+  min-height: 350px;
+  flex-shrink: 0;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.main-profile .profile-content {
+  padding: 2.5rem 3rem 2.5rem 2.5rem; /* Extra right padding so text doesn't overlap logo */
+  flex: 1;
+}
+
+.main-profile h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin: 0.4rem 0 1rem 0;
+}
+
+.role-badge {
+  display: inline-block;
+  color: #0b0c10;
+  background-color: #66fcf1;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.main-profile .bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #c5c6c7;
+  margin-bottom: 1.5rem;
+}
+
+.info-details {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #45a29e;
+}
+
+.detail-item i {
+  font-size: 1.1rem;
+  color: #66fcf1;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.social-links a {
+  color: #66fcf1;
+  background-color: #0b0c10;
+  border: 1px solid #45a29e;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background-color: #66fcf1;
+  color: #0b0c10;
+}
+
+/* --- TEACHER PROFILE (MODERATELY INCREASED SIZE) --- */
+.teacher-profile {
+  max-width: 520px; /* Increased from 420px */
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 2rem; /* Added roomier padding */
+  gap: 1.5rem;
+  border-radius: 20px; /* Softer card corners */
+  background-color: #1f2833;
+}
+
+.teacher-image {
+  width: 85px;  /* Increased image size from 55px */
+  height: 85px;
+  border-radius: 50%;
+  border: 3px solid #66fcf1;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.teacher-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.teacher-info .label {
+  font-size: 0.8rem;
+  color: #66fcf1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.teacher-info h3 {
+  color: #fff;
+  font-size: 1.35rem; /* Larger font size */
+  font-weight: 600;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .main-profile {
+    flex-direction: column;
+  }
+  
+  .brand-logo {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-image {
+    width: 100%;
+    height: 250px;
+    min-height: auto;
+  }
+  
+  .main-profile .profile-content {
+    padding: 1.5rem;
+  }
+
+  .teacher-profile {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,168 @@
+/* --- BASE RESET & GLOBAL STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0b0c10;
+  color: #c5c6c7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: #66fcf1;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #45a29e;
+}
+
+/* --- REGISTER CONTAINER & CARD --- */
+.register-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.register-card {
+  background-color: #1f2833;
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(102, 252, 241, 0.1);
+  animation: slideUp 0.4s ease-in-out;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.register-header h2 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.register-header p {
+  font-size: 0.9rem;
+  color: #c5c6c7;
+}
+
+/* --- FORM LAYOUT & INPUTS --- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box i {
+  position: absolute;
+  left: 12px;
+  color: #45a29e;
+  font-size: 1.2rem;
+}
+
+.input-box input {
+  width: 100%;
+  background-color: #0b0c10;
+  border: 1px solid #45a29e;
+  color: #fff;
+  padding: 12px 12px 12px 40px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-box input:focus {
+  border-color: #66fcf1;
+  box-shadow: 0 0 8px rgba(102, 252, 241, 0.25);
+}
+
+/* --- TERMS & SUBMIT --- */
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.terms-check input {
+  margin-top: 3px;
+  accent-color: #66fcf1;
+}
+
+.btn-register {
+  width: 100%;
+  background-color: #66fcf1;
+  color: #0b0c10;
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-register:hover {
+  background-color: #45a29e;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.register-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(197, 198, 199, 0.1);
+  padding-top: 1.2rem;
+}
+
+/* --- ANIMATION & RESPONSIVE --- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 550px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .register-card {
+    padding: 2rem 1.25rem;
+  }
+}

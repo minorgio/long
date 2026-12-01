@@ -1,169 +1,1289 @@
-<!DOCTYPE html>
-    <html lang="en"> 
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>The goat web</title>
-            <style>
-                body {
-                    display:flex;
-                    width :100%;
-                    height :100vh;
-                    background :linear-gradient(#91476f,#ece6e6 210%);
-                    flex-direction:column;
-                    justify-content:flex-start;
-                    align-items:center;
-                    gap:20px;
-               }
-                .box-shadow{
-                   display:flex;
-                   background-color:#f1ebeb;
-                box-shadow: 0 4px 8px 0 rgba(255, 255, 255, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-                width:500px;
-                min-height:100px;
-                border-radius:10px 40px;
-                justify-content:center;
-                align-items:center;
-                text-align:center;
-                padding:20px;
-                margin-bottom:70px;
-                margin-top:10px;
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="docTitle">LONGGaming</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts: Kantumruy Pro & Koulen -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Koulen&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+      <div class="logo">LONG<span>GAMING</span></div>
+      <!-- SEARCH BAR -->
+      <div class="search-box">
+        <i class="las la-search"></i>
+        <input
+  id="searchInput"
+  type="text"
+  onkeyup="searchGames()"
+  placeholder="Search games..."
+/>
+      </div>
+      <ul class="nav-links">
+        <li class="language">
+          <select onchange="changeLanguage(this.value)" class="select">
+            <option value="en">English</option>
+            <option value="km">ខ្មែរ</option>
+          </select>
+        </li>
 
-                    flex-direction:column;
-                    justify-content:center;
-                    align-items:center;
-                    gap:20px;
-               }
-               .sticker{
-                   display:block;
-                 width:200px;
-                height:auto;
-                margin-left:auto;
-                margin-right:auto;
-                border-radius:18px;
-                margin-bottom:15px;
-                object-fit:cover;
-                border:4px solid #0f060b;
-               }
-               h1{
-                font-size:60px;
-                color:rgb(0, 0, 0);
-                font-family: sans-serif;
-                margin:0;
-               }
-               button{
-                padding : 10px 20px;
-                width : 250px;
-                height : 100px;
-                font-size:30px;
-                border-radius: 10px;
-                background-color: rgb(247, 237, 245);
-                cursor : pointer;
-                font-family:sans-serif;
-                border:2px solid #0f060b;
-               }
-               button:hover{
-                background-color:#d6d5d6;
-                transform: scale(1.05);
-               }
-               .alert-centent{
-                background:rgb(255, 255, 255);
-                padding:40px;
-                text-align:center;
-                border-radius:12px;
-                box-shadow:0 10px 30px rgba(0,0,0,0.2);
-               }
-               #custom-alert,#custom-alert2{
-                display:none;
-                position:fixed;
-                top:0;left:0;
-                width:100%;
-                height:100%;
-                background: rgba(0,0,0,0.6);
-                justify-content:center;
-                align-items:center;
-                z-index:1000;
-               }
-               .alert-centent p{
-                font-family:sans-serif;
-                font-size:40px;
-                margin-bottom:20px;
-               }
-               .ok-btn{
-                background:rgb(255, 197, 197);
-                border :none;
-                padding : 10px 5px;
-                border-radius:5px;
-                cursor:pointer;
-                font-size:25px;
-                font-family:sans-serif;
-                width:150px;
-                height:50px;
-                justify-content:center;
-                align-items:center;
-               }
-               .alert-img{
-                width:200px;
-                height:auto;
-                display:block;
-                margin-left:auto;
-                margin-right:auto;
-                border-radius:18px;
-                margin-bottom:15px;
-                object-fit:cover;
-                border:4px solid #0f060b
-               }
-            .alert-img2{
-                display:block;
-                width:250px;
-                height:auto;
-                margin-left:auto;
-                margin-right:auto;
-                border-radius:18px;
-                margin-bottom:15px;
-                object-fit:cover;
-                border:4px solid #0f060b
-               }
-            </style>
-            </head>
+        <li class="nav-item">
+          <a href="index.html" class="nav-link" id="navHome">Home</a>
+        </li>
 
-        <body>
-            <div class="box-shadow">
-                <h1> Welcome Ma'ma want to see something suprise?</h1>
-                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjRhbXg4ZzZmbzd5Z3h6Y3NuZnNkcWY4N29hcmdzcnF1NnVvdG5hbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/901mxGLGQN2PyCQpoc/giphy.gif"
-                class="sticker" alt="cat with gun">
+        <!-- DROPDOWN: PLATFORMS -->
+
+        <li class="nav-item">
+          <a href="#platforms-section" class="nav-link"
+            ><span id="navPlatforms">Platforms</span>
+            <span class="arrow">▼</span></a
+          >
+
+          <ul class="dropdown-menu">
+  <li><a id="dropPc" href="#pc-gaming">PC Gaming</a></li>
+  <li><a id="dropPs" href="#ps5">PlayStation 5</a></li>
+  <li><a id="dropXbox" href="#xbox">Xbox Series X</a></li>
+  <li><a id="dropNin" href="#switch">Nintendo Switch</a></li>
+</ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#trending-news" class="nav-link" id="navReviews">Reviews</a>
+        </li>
+        <li class="nav-item">
+          <a href="#footer" class="nav-link" id="navContact">Contact</a>
+        </li>
+        <!-- USER SIGN IN ICON LINK -->
+        <li class="nav-item">
+          <a href="sign.html" class="nav-link sign-btn" title="Sign In">
+            <i class="las la-user sign-logo"></i>
+            <span id="navSignIn" style="margin-left: 5px">Sign In</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- HERO SECTION -->
+
+    <header class="hero">
+      <h1 id="heroTitle">Level Up Your World</h1>
+
+      <p id="heroDesc">
+        Discover the latest game reviews, esports tournaments, news, and
+        upcoming releases across all platforms.
+      </p>
+
+      <a href="#trending-news" class="btn" id="heroBtn">Explore Top Games</a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+      <!-- TRENDING NEWS SECTION -->
+
+      <section id="trending-news" class="section-block">
+        <h2 class="section-title" id="newsTitle">Trending News</h2>
+
+        <div class="grid">
+          <div class="card" id="rpg-news">
+            <div class="img-wrapper">
+              <img src="pc game/gta6.jpg" alt="Cyberpunk aesthetic" />
+
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+
+            <div class="card-body">
+              <h3>Grand Theft Auto VI</h3>
+              <p>
+                Head to the neon-lit streets of Vice City and beyond in the next
+                evolution of open-world storytelling and immersive gameplay.
+              </p>
+            </div>
+          </div>
+
+          <div class="card" id="esports-news">
+            <div class="img-wrapper">
+              <img src="pc game/forza.jpg" alt="Esports Arena" />
+
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+
+            <div class="card-body">
+              <h3>Forza Horizon 5</h3>
+              <p>
+                Experience open-world racing action with hundreds of the world's
+                greatest cars across vibrant, evolving landscapes.
+              </p>
+            </div>
+          </div>
+
+          <div class="card" id="indie-news">
+            <div class="img-wrapper">
+              <img src="play staytion/ps12 astro.jpg" alt="Controller" />
+
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+
+            <div class="card-body">
+              <h3>Astro Bot</h3>
+              <p>
+                Blast off on a supersized 3D platforming adventure across
+                colorful worlds packed with iconic PlayStation characters and
+                creative gameplay.
+              </p>
+            </div>
+          </div>
         </div>
-            <button onclick="showAlert()">Click It!!</button>
-            <div id="custom-alert">
-                 <div class ="alert-centent">
-                     <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExem83aTY3NmpyOTVjbTZlazF0aGt6MWY5bzN2c3dnZjh4MjBhODhyNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wr7oA0rSjnWuiLJOY5/giphy.gif"
-                      class="alert-img" alt="cat stairing face">
-                 <p>You sure you want to see the next one?</p>
-                         <button class="ok-btn" onclick="showsecondAlert()">Next</button>
-                        </div>
-                    </div>
-                    <div id="custom-alert2">
-                       <div class="alert-centent">
-                           <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWZsa2VvMnV0NGI3YW95MHZ3M21jYnhiMzcyNHplZ2x0bng0b2UyeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/In0Lpu4FVivjISX9HT/giphy.gif" 
-                           class="alert-img2" alt="cat w face">
-                           <p>Haha! I'm not finish YET!!!</p>
-                           <button class="ok-btn" onclick="closeAlert()">LoL</button>
-                       </div>
-                    </div>
-            <script>
-                function showAlert(){
-                    document.getElementById("custom-alert").style.display = 'flex';
-                    document.getElementById("custom-alert2").style.display='none';
-                }
-                function showsecondAlert(){
-                    document.getElementById("custom-alert").style.display ='none';
-                    document.getElementById("custom-alert2").style.display='flex';
-                }
-                function closeAlert(){
-                    document.getElementById("custom-alert2").style.display ='none';
-                    alert("You got scammed!!(:")
-                }
+      </section>
 
-            </script>
-        </body>
-    </html>
+      <!-- PC SECTION -->
+
+      <section id="pc-gaming" class="section-block">
+        <h2 id="pcgaming" class="section-title">PC Games</h2>
+
+        <div class="grid">
+          <!-- Call of Duty -->
+          <div class="card" id="call-of-duty">
+            <div class="img-wrapper">
+              <img src="pc game/callofduty.jpg" alt="Call of Duty Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Call of Duty</h3>
+              <p>
+                Engage in intense fast-paced military warfare, featuring
+                blockbuster multiplayer modes, cinematic campaigns, and battle
+                royale action.
+              </p>
+            </div>
+          </div>
+
+          <!-- Counter-Strike -->
+          <div class="card" id="counter-strike">
+            <div class="img-wrapper">
+              <img src="pc game/counter.jpg" alt="Counter-Strike Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Counter-Strike</h3>
+              <p>
+                Master the premier tactical, objective-based first-person
+                shooter where precision, strategy, and team coordination are key
+                to victory.
+              </p>
+            </div>
+          </div>
+
+          <!-- Forza Horizon -->
+          <div class="card" id="forza">
+            <div class="img-wrapper">
+              <img src="pc game/forza.jpg" alt="Forza Horizon Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Forza Horizon</h3>
+              <p>
+                Experience open-world racing action with hundreds of the world's
+                greatest cars across vibrant, evolving landscapes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Grand Theft Auto V -->
+          <div class="card" id="gta-5">
+            <div class="img-wrapper">
+              <img src="pc game/gta5.jpg" alt="GTA V Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Grand Theft Auto V</h3>
+              <p>
+                Explore the vast open world of Los Santos and Blaine County in a
+                high-stakes story of dynamic criminal heists and chaos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ghost of Tsushima / Ghostwire -->
+          <div class="card" id="ghost-game">
+            <div class="img-wrapper">
+              <img src="pc game/ghost1.jpg" alt="Ghost Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Ghost of Tsushima</h3>
+              <p>
+                Forge a new path, wage an unconventional war for the freedom of
+                Tsushima, and master the way of the Ghost in an epic open-world
+                action adventure.
+              </p>
+            </div>
+          </div>
+
+          <!-- Grand Theft Auto VI -->
+          <div class="card" id="gta-6">
+            <div class="img-wrapper">
+              <img src="pc game/gta6.jpg" alt="GTA VI Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Grand Theft Auto VI</h3>
+              <p>
+                Head to the neon-lit streets of Vice City and beyond in the next
+                evolution of open-world storytelling and immersive gameplay.
+              </p>
+            </div>
+          </div>
+
+          <!-- PUBG: Battlegrounds -->
+          <div class="card" id="pubg">
+            <div class="img-wrapper">
+              <img src="pc game/pubg.jpg" alt="PUBG Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>PUBG: Battlegrounds</h3>
+              <p>
+                Land, loot, survive, and outwit your opponents in the ultimate
+                realistic battle royale combat experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- Silent Hill -->
+          <div class="card" id="silent-hill">
+            <div class="img-wrapper">
+              <img src="pc game/silent.jpg" alt="Silent Hill Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Silent Hill</h3>
+              <p>
+                Immerse yourself in psychological horror, solving intricate
+                puzzles and surviving haunting encounters in a fog-shrouded
+                town.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tom Clancy's Series -->
+          <div class="card" id="tom-clancy">
+            <div class="img-wrapper">
+              <img src="pc game/tom.jpg" alt="Tom Clancy Game Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Tom Clancy's Rainbow Six</h3>
+              <p>
+                Plan and execute tactical ops, high-stakes close-quarters
+                combat, and team-based strategic engagements.
+              </p>
+            </div>
+          </div>
+
+          <!-- Need for Speed Unbound -->
+          <div class="card" id="nfs-unbound">
+            <div class="img-wrapper">
+              <img
+                src="pc game/unbond.jpg"
+                alt="Need for Speed Unbound Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Need for Speed Unbound</h3>
+              <p>
+                Race against time, outsmart the cops, and take on weekly
+                qualifiers to reach Lakeshore's ultimate street racing
+                challenge.
+              </p>
+            </div>
+          </div>
+
+          <!-- Valorant -->
+          <div class="card" id="valorant">
+            <div class="img-wrapper">
+              <img src="pc game/valorant.jpg" alt="Valorant Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Valorant</h3>
+              <p>
+                A character-based 5v5 tactical shooter combining precise gunplay
+                with unique agent abilities to dominate the competition.
+              </p>
+            </div>
+          </div>
+
+          <!-- The Witcher 3 -->
+          <div class="card" id="the-witcher">
+            <div class="img-wrapper">
+              <img src="pc game/wctcher.jpg" alt="The Witcher Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>The Witcher 3: Wild Hunt</h3>
+              <p>
+                Become Geralt of Rivia, a professional monster slayer, tracking
+                down the Child of Prophecy in a vast open world rich with
+                narrative choices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- PLAYSTATION SECTION -->
+
+      <section id="ps5" class="section-block">
+        <h2 id="ps" class="section-title">PlayStation Games</h2>
+        <div class="grid">
+          <!-- Beyond: Two Souls -->
+          <div class="card" id="beyond-two-souls">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/beyond.jpg"
+                alt="Beyond Two Souls Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Beyond: Two Souls</h3>
+              <p>
+                Experience an emotional psychological action thriller featuring
+                extraordinary powers and a dynamic narrative driven by your
+                decisions.
+              </p>
+            </div>
+          </div>
+
+          <!-- The Last of Us -->
+          <div class="card" id="the-last-of-us">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/pc1 last of.jpg"
+                alt="The Last of Us Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>The Last of Us</h3>
+              <p>
+                Endure and survive in a devastated world, following Joel and
+                Ellie on a dangerous journey across a post-apocalyptic America.
+              </p>
+            </div>
+          </div>
+
+          <!-- Gran Turismo / Forza Racing -->
+          <div class="card" id="racing-game">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps10 forza.jpg"
+                alt="Racing Game Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Motorsport Racing</h3>
+              <p>
+                Push the limits with high-speed competitive racing,
+                hyper-realistic driving physics, and custom vehicle tuning.
+              </p>
+            </div>
+          </div>
+
+          <!-- Rise of the Ronin -->
+          <div class="card" id="rise-of-the-ronin">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps11 ronin.jpg"
+                alt="Rise of the Ronin Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Rise of the Ronin</h3>
+              <p>
+                Embark on an epic journey across war-torn 19th-century Japan in
+                this combat-focused open-world action RPG.
+              </p>
+            </div>
+          </div>
+
+          <!-- Astro Bot -->
+          <div class="card" id="astro-bot">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps12 astro.jpg"
+                alt="Astro Bot Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Astro Bot</h3>
+              <p>
+                Blast off on a supersized 3D platforming adventure across
+                colorful worlds packed with iconic PlayStation characters and
+                creative gameplay.
+              </p>
+            </div>
+          </div>
+
+          <!-- Marvel's Spider-Man -->
+          <div class="card" id="spider-man">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps2 spider.jpg"
+                alt="Marvel's Spider-Man Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Marvel's Spider-Man</h3>
+              <p>
+                Swing through Marvel's New York as Peter Parker and Miles
+                Morales, taking down iconic supervillains in fluid combat.
+              </p>
+            </div>
+          </div>
+
+          <!-- ILL / Horror Title -->
+          <div class="card" id="ill-horror">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps3 ill.jpg"
+                alt="ILL Horror Game Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>ILL</h3>
+              <p>
+                Dive into visceral body horror, advanced physics, and terrifying
+                environments in this intense first-person survival horror game.
+              </p>
+            </div>
+          </div>
+
+          <!-- Uncharted Collection / Legacy -->
+          <div class="card" id="uncharted-4">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps4 uncheat.jpg"
+                alt="Uncharted Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Uncharted: A Thief's End</h3>
+              <p>
+                Hunt for lost pirate treasure alongside Nathan Drake in a
+                globe-trotting adventure full of cinematic set pieces and
+                puzzle-solving.
+              </p>
+            </div>
+          </div>
+
+          <!-- Uncharted: Legacy of Thieves -->
+          <div class="card" id="uncharted-legacy">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps5 uncheat.jpg"
+                alt="Uncharted Legacy of Thieves Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Uncharted: Legacy of Thieves</h3>
+              <p>
+                Seek your fortune across dramatic environments around the globe
+                with upgraded visuals and enhanced PS5 performance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Assassin's Creed Series -->
+          <div class="card" id="assassins-creed">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps7 assassin.jpg"
+                alt="Assassin's Creed Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Assassin's Creed</h3>
+              <p>
+                Stealthily explore rich historical settings, master parkour
+                navigation, and wage a secret war across pivotal moments in
+                history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ghost of Tsushima / Ghost of Yōtai -->
+          <div class="card" id="ghost-of-tsushima">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps8 ghost.jpg"
+                alt="Ghost of Tsushima Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Ghost of Tsushima</h3>
+              <p>
+                Defend feudal Japan as a dishonored samurai turning to shadowy
+                tactics to liberate his homeland in a breathtaking open world.
+              </p>
+            </div>
+          </div>
+
+          <!-- Black Myth: Wukong -->
+          <div class="card" id="black-myth-wukong">
+            <div class="img-wrapper">
+              <img
+                src="play staytion/ps9 black.jpg"
+                alt="Black Myth Wukong Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Black Myth: Wukong</h3>
+              <p>
+                Step into Chinese mythology as the Destined One, mastering
+                magical transformations and staff combat against formidable
+                monsters.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- XBOX SECTION -->
+
+      <section id="xbox" class="section-block">
+        <h1 id="xboxgame" class="section-title">Xbox Games</h1>
+
+        <div class="grid">
+          <!-- Halo -->
+          <div class="card" id="halo">
+            <div class="img-wrapper">
+              <img src="xbox/x1 hald.jpg" alt="Halo Game Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Halo Infinite</h3>
+              <p>
+                Step into the armor of humanity's greatest hero, the Master
+                Chief, and experience an epic sci-fi campaign and fast-paced
+                arena multiplayer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Aliens -->
+          <div class="card" id="aliens">
+            <div class="img-wrapper">
+              <img src="xbox/x10 aloens.jpg" alt="Aliens Game Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Aliens: Fireteam Elite</h3>
+              <p>
+                Form a squad with friends or AI companions to battle terrifying
+                Xenomorph waves in this intense cooperative survival shooter.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tomb Raider -->
+          <div class="card" id="tomb-raider">
+            <div class="img-wrapper">
+              <img src="xbox/x11 tome.jpg" alt="Tomb Raider Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Tomb Raider</h3>
+              <p>
+                Join Lara Croft on high-stakes adventures, solving ancient
+                puzzles, surviving treacherous environments, and unearthing lost
+                mysteries.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skull Island: Rise of Kong / King Kong -->
+          <div class="card" id="king-kong">
+            <div class="img-wrapper">
+              <img
+                src="xbox/x12 king kong.jpg"
+                alt="King Kong Game Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Skull Island: Rise of Kong</h3>
+              <p>
+                Embrace the power of the ultimate apex predator as you avenge
+                your parents and claim your spot as the rightful King of Skull
+                Island.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mortal Kombat -->
+          <div class="card" id="mortal-kombat">
+            <div class="img-wrapper">
+              <img src="xbox/x2 mortal.jpg" alt="Mortal Kombat Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Mortal Kombat</h3>
+              <p>
+                Master brutal kombat mechanics, cinematic story modes, and
+                iconic Fatalities in this legendary fighting franchise.
+              </p>
+            </div>
+          </div>
+
+          <!-- Resident Evil Village -->
+          <div class="card" id="resident-evil-village">
+            <div class="img-wrapper">
+              <img
+                src="xbox/x3 vill.jpg"
+                alt="Resident Evil Village Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Resident Evil Village</h3>
+              <p>
+                Survive terrifying horrors and monstrous foes in a mysterious,
+                snow-covered European village as Ethan Winters searches for his
+                daughter.
+              </p>
+            </div>
+          </div>
+
+          <!-- Evil West / Resident Evil 2 -->
+          <div class="card" id="evil-west">
+            <div class="img-wrapper">
+              <img src="xbox/x4 evil2.jpg" alt="Evil West Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Evil West</h3>
+              <p>
+                Eradicate vampire hordes in visceral, explosive combat using
+                firearm arsenals, lightning-fueled gauntlets, and deadly
+                gadgets.
+              </p>
+            </div>
+          </div>
+
+          <!-- Resident Evil 3 Remake -->
+          <div class="card" id="resident-evil-3">
+            <div class="img-wrapper">
+              <img src="xbox/x5 evil3.jpg" alt="Resident Evil 3 Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Resident Evil 3</h3>
+              <p>
+                Escape a crumbling, zombie-infested Raccoon City as Jill
+                Valentine while being relentlessly hunted by the unstoppable
+                Nemesis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Asura's Wrath -->
+          <div class="card" id="asuras-wrath">
+            <div class="img-wrapper">
+              <img src="xbox/x6 asura.jpg" alt="Asura's Wrath Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Asura's Wrath</h3>
+              <p>
+                Unleash cosmic fury in an over-the-top cinematic action game
+                following a fallen deity seeking vengeance against those who
+                betrayed him.
+              </p>
+            </div>
+          </div>
+
+          <!-- Action / Story Game (The Last of Us Part II) -->
+          <div class="card" id="last-of-us-2">
+            <div class="img-wrapper">
+              <img
+                src="xbox/x7 last of 2.jpg"
+                alt="The Last of Us Part II Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>The Last of Us Part II</h3>
+              <p>
+                Navigate a relentless journey of revenge and moral complexity
+                through breathtaking environments and intense survival
+                mechanics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Shank / 2D Action -->
+          <div class="card" id="shank">
+            <div class="img-wrapper">
+              <img src="xbox/x8 shankkkk.jpg" alt="Shank Game Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Shank</h3>
+              <p>
+                Fight your way through waves of enemies in this classic
+                side-scrolling beat 'em up featuring graphic-novel art styles
+                and fluid combat combo systems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Assassin's Creed -->
+          <div class="card" id="assassins-creed-xbox">
+            <div class="img-wrapper">
+              <img src="xbox/x9 assasin.jpg" alt="Assassin's Creed Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Assassin's Creed</h3>
+              <p>
+                Step into history as a master assassin, utilizing stealth,
+                parkour, and lethal counter-attacks to reshape historical
+                events.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NINTENDO SECTION; -->
+
+      <section id="switch" class="section-block">
+        <h2 id="nin" class="section-title">Nintendo Games</h2>
+
+        <div class="grid">
+          <!-- The Legend of Zelda -->
+          <div class="card" id="legend-of-zelda">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni1 zelda.jpg"
+                alt="The Legend of Zelda Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>The Legend of Zelda</h3>
+              <p>
+                Embark on an epic quest through Hyrule, discovering ancient
+                shrines, solving puzzles, and exploring vast open landscapes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sonic the Hedgehog -->
+          <div class="card" id="sonic">
+            <div class="img-wrapper">
+              <img src="nintendo/ni10 sonic.jpg" alt="Sonic Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Sonic Frontiers</h3>
+              <p>
+                Speed through open-zone islands, battling robotic monsters and
+                mastering high-velocity platforming as the Blue Blur.
+              </p>
+            </div>
+          </div>
+
+          <!-- Batman Arkham Series -->
+          <div class="card" id="batman">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni11 batman.jpg"
+                alt="Batman Arkham Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Batman: Arkham Trilogy</h3>
+              <p>
+                Become Gotham's Dark Knight and face off against iconic
+                supervillains in fluid free-flow combat and stealth ops on the
+                go.
+              </p>
+            </div>
+          </div>
+
+          <!-- Jurassic World Evolution -->
+          <div class="card" id="jurassic-world">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni12 jurssic.jpg"
+                alt="Jurassic World Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Jurassic World Evolution</h3>
+              <p>
+                Construct your own dinosaur sanctuary, manage complex park
+                operations, and engineer majestic prehistoric creatures.
+              </p>
+            </div>
+          </div>
+
+          <!-- Super Mario Series -->
+          <div class="card" id="super-mario">
+            <div class="img-wrapper">
+              <img src="nintendo/ni2 mario.jpg" alt="Super Mario Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Super Mario Odyssey</h3>
+              <p>
+                Join Mario on a massive 3D globe-trotting adventure, using his
+                trusty hat Cappy to capture objects, enemies, and power-ups.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mario Tennis Aces -->
+          <div class="card" id="mario-tennis">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni3 mario tennis.jpg"
+                alt="Mario Tennis Aces Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Mario Tennis Aces</h3>
+              <p>
+                Unleash energetic shots and strategic maneuvers in fast-paced,
+                action-packed tennis battles with your favorite Mushroom Kingdom
+                characters.
+              </p>
+            </div>
+          </div>
+
+          <!-- Little Nightmares -->
+          <div class="card" id="little-nightmares">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni4 nightmare.jpg"
+                alt="Little Nightmares Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Little Nightmares</h3>
+              <p>
+                Immerse yourself in a dark, whimsical tale where you must
+                overcome creepy environments and escape sinister corrupted
+                souls.
+              </p>
+            </div>
+          </div>
+
+          <!-- Celeste -->
+          <div class="card" id="celeste">
+            <div class="img-wrapper">
+              <img src="nintendo/ni5 celeste.jpg" alt="Celeste Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Celeste</h3>
+              <p>
+                Help Madeline survive her inner demons as she climbs to the top
+                of Celeste Mountain in this tight, precision platformer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Animal Crossing -->
+          <div class="card" id="animal-crossing">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni6 crossing.jpg"
+                alt="Animal Crossing Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Animal Crossing: New Horizons</h3>
+              <p>
+                Escape to a deserted island paradise where you can craft,
+                customize your home, build a community, and live at your own
+                pace.
+              </p>
+            </div>
+          </div>
+
+          <!-- Palworld -->
+          <div class="card" id="palworld">
+            <div class="img-wrapper">
+              <img src="nintendo/ni7 palworld.jpg" alt="Palworld Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Palworld</h3>
+              <p>
+                Befriend and collect mysterious creatures called Pals, build
+                bases, and explore a vast open-world crafting survival
+                environment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slime Rancher -->
+          <div class="card" id="slime-rancher">
+            <div class="img-wrapper">
+              <img src="nintendo/ni8 slime.jpg" alt="Slime Rancher Cover Art" />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Slime Rancher</h3>
+              <p>
+                Explore a colorful alien planet, wrangle bouncy slimes,
+                cultivate crops, and upgrade your vacpack to build your dream
+                ranch.
+              </p>
+            </div>
+          </div>
+
+          <!-- Crash Bandicoot -->
+          <div class="card" id="crash-bandicoot">
+            <div class="img-wrapper">
+              <img
+                src="nintendo/ni9 crash.jpg"
+                alt="Crash Bandicoot Cover Art"
+              />
+              <button class="fav-btn" onclick="this.classList.toggle('active')">
+                <i class="las la-heart"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3>Crash Bandicoot 4: It's About Time</h3>
+              <p>
+                Spin, jump, and wump your way through a multiverse adventure to
+                restore order alongside Crash, Coco, and Quantum Masks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer id="footer" class="footer">
+  <div class="footer-container">
+    <!-- BRAND COLUMN -->
+    <div class="footer-brand">
+      <div class="logo">LONG<span>GAMING</span></div>
+      <p id="info">
+        Sale only the game that exit nowadays. Some game are not show we
+        need to update more in the future.Thank you for support our website.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS COLUMN -->
+    <div class="footer-links">
+      <h4 id="quickLinksTitle">Quick Links</h4>
+      <ul>
+        <li><a id="footerHome" href="index.html">Home</a></li>
+        <li><a id="contactUsLink" href="contact.html">Contact Us</a></li>
+        <li><a id="signInLink" href="sign.html">Sign In</a></li>
+        <li><a id="createAccLink" href="register.html">Create Account</a></li>
+      </ul>
+    </div>
+
+    <!-- DEVELOPER COLUMN -->
+    <div class="footer-links">
+      <h4 id="devTitle">Developer</h4>
+      <div class="teacher-footer-card">
+        <div class="teacher-footer-photo">
+          <img src="logo/longsive.jpg" alt="Mon Sievlong">
+        </div>
+        <div class="teacher-footer-info">
+          <h5>Mon Sievlong</h5>
+          <span id="devRole" class="teacher-role">Lead Developer</span>
+          <p id="devInfo" class="institution">SETEC · MIS · Gen 24 · SX34</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHER / MENTOR COLUMN -->
+    <div class="footer-links">
+      <h4 id="supervisorTitle">Project Supervisor</h4>
+      <div class="teacher-footer-card">
+        <div class="teacher-footer-photo">
+          <img src="logo/visal.jpg" alt="Ry Visal">
+        </div>
+        <div class="teacher-footer-info">
+          <h5>Ry Visal</h5>
+          <span id="teacherRole" class="teacher-role">Developer Lecturer</span>
+          <p id="teacherInfo" class="institution">Teaching class: SX34</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIALS COLUMN -->
+    <div class="footer-socials">
+      <h4 id="followUsTitle">Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/1EjF9L49dG/"><i class="lab la-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@Astro_Millo"><i class="lab la-youtube"></i></a>
+        <a href="https://t.me/longsiev67"><i class="lab la-telegram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p id="footerCopyright">&copy; 2026 LONGGaming. All rights reserved.</p>
+  </div>
+</footer>
+    <!-- SIMPLE SCRIPT TRANSLATION -->
+
+  <script>
+  const translations = {
+    en: {
+      docTitle: "LONGGaming",
+      home: "Home",
+      platforms: "Platforms",
+      dropPc: "PC Gaming",
+      dropPs: "PlayStation 5",
+      dropXbox: "Xbox Series X",
+      dropNin: "Nintendo Switch",
+      reviews: "Reviews",
+      contact: "Contact",
+      signIn: "Sign In",
+      heroTitle: "Level Up Your World",
+      heroDesc: "Discover the latest game reviews, esports tournaments, news, and upcoming releases across all platforms.",
+      heroBtn: "Explore Top Games",
+      newsTitle: "Trending News",
+      pcgaming: "PC Games",
+      ps: "PlayStation Games",
+      xboxgame: "Xbox Games",
+      nin: "Nintendo Games",
+      footerHome: "Home",
+      contactUsLink: "Contact Us",
+      signInLink: "Sign In",
+      createAccLink: "Create Account",
+      info: "Sale only the game that exit nowadays. Some game are not show we need to update more in the future.Thank you for support our website.",
+      // footer additions
+      quickLinksTitle: "Quick Links",
+      devTitle: "Developer",
+      devRole: "Lead Developer",
+      devInfo: "SETEC · MIS · Gen 24 · SX34",
+      supervisorTitle: "Project Supervisor",
+      teacherRole: "Developer Lecturer",
+      teacherInfo: "Teaching class: SX34",
+      followUsTitle: "Follow Us",
+      footerCopyright: "© 2026 LONGGaming. All rights reserved.",
+    },
+    km: {
+      docTitle: "ឡុង ហ្គេមមីង",
+      home: "ទំព័រដើម",
+      platforms: "ប្រព័ន្ធហ្គេម",
+      dropPc: "ហ្គេមកុំព្យូទ័រ",
+      dropPs: "PlayStation 5",
+      dropXbox: "Xbox Series X",
+      dropNin: "Nintendo Switch",
+      reviews: "ការវាយតម្លៃ",
+      contact: "ទំនាក់ទំនង",
+      signIn: "ចូលប្រើ",
+      heroTitle: "លើកកម្ពស់ពិភពហ្គេមរបស់អ្នក",
+      heroDesc: "ស្វែងរកការវាយតម្លៃហ្គេមចុងក្រោយ ការប្រកួត Esports ព័ត៌មាន និងហ្គេមថ្មីៗគ្រប់ប្រព័ន្ធទាំងអស់។",
+      heroBtn: "ស្វែងរកហ្គេមល្បីៗ",
+      newsTitle: "ហ្គេមកំពុងល្បី",
+      pcgaming: "ហ្គេមកុំព្យូទ័រ",
+      ps: "PlayStation ហ្គេម ",
+      xboxgame: "Xbox ហ្គេម ",
+      nin: "Nintendo ហ្គេម ",
+      footerHome: "ទំព័រដើម",
+      contactUsLink: "ទំនាក់ទំនង",
+      signInLink: "ចូលប្រើ",
+      createAccLink: "បង្កើតគណនី",
+      info: "មានតែហ្គេមដែលកំពុងដំណើរការនាពេលបច្ចុប្បន្នប៉ុណ្ណោះដែលត្រូវបានបង្ហាញ។ ហ្គេមមួយចំនួនមិនទាន់ត្រូវបានបង្ហាញនៅឡើយទេ ហើយយើងនឹងបន្តធ្វើបច្ចុប្បន្នភាព និងបន្ថែមហ្គេមទៀតនៅពេលអនាគត។",
+      // footer additions
+      quickLinksTitle: "តំណរហ័ស",
+      devTitle: "អ្នកអភិវឌ្ឍន៍",
+      devRole: "អ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+      devInfo: "SETEC · MIS · ជំនាន់ទី ២៤ · ថ្នាក់ SX34",
+      supervisorTitle: "អ្នកគ្រប់គ្រងគម្រោង",
+      teacherRole: "សាស្ត្រាចារ្យអភិវឌ្ឍន៍",
+      teacherInfo: "បង្រៀនថ្នាក់៖ SX34",
+      followUsTitle: "តាមដានយើង",
+      footerCopyright: "© ២០២៦ LONGGaming។ រក្សាសិទ្ធិគ្រប់យ៉ាង។",
+    },
+  };
+
+  function changeLanguage(lang) {
+    const t = translations[lang];
+
+    document.title = t.docTitle;
+    document.getElementById("navHome").innerText = t.home;
+    document.getElementById("navPlatforms").innerText = t.platforms;
+    document.getElementById("navReviews").innerText = t.reviews;
+    document.getElementById("navContact").innerText = t.contact;
+    document.getElementById("navSignIn").innerText = t.signIn;
+
+    document.getElementById("dropPc").innerText = t.dropPc;
+    document.getElementById("dropPs").innerText = t.dropPs;
+    document.getElementById("dropXbox").innerText = t.dropXbox;
+    document.getElementById("dropNin").innerText = t.dropNin;
+
+    document.getElementById("heroTitle").innerText = t.heroTitle;
+    document.getElementById("heroDesc").innerText = t.heroDesc;
+    document.getElementById("heroBtn").innerText = t.heroBtn;
+
+    document.getElementById("newsTitle").innerText = t.newsTitle;
+    document.getElementById("pcgaming").innerText = t.pcgaming;
+    document.getElementById("ps").innerText = t.ps;
+    document.getElementById("xboxgame").innerText = t.xboxgame;
+    document.getElementById("nin").innerText = t.nin;
+
+    document.getElementById("footerHome").innerText = t.footerHome;
+    document.getElementById("contactUsLink").innerText = t.contactUsLink;
+    document.getElementById("signInLink").innerText = t.signInLink;
+    document.getElementById("createAccLink").innerText = t.createAccLink;
+
+    document.getElementById("info").innerText = t.info;
+
+    // footer additions
+    document.getElementById("quickLinksTitle").innerText = t.quickLinksTitle;
+    document.getElementById("devTitle").innerText = t.devTitle;
+    document.getElementById("devRole").innerText = t.devRole;
+    document.getElementById("devInfo").innerText = t.devInfo;
+    document.getElementById("supervisorTitle").innerText = t.supervisorTitle;
+    document.getElementById("teacherRole").innerText = t.teacherRole;
+    document.getElementById("teacherInfo").innerText = t.teacherInfo;
+    document.getElementById("followUsTitle").innerText = t.followUsTitle;
+    document.getElementById("footerCopyright").innerText = t.footerCopyright;
+  }
+</script>
+  </body>
+</html>
